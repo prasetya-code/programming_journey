@@ -71,41 +71,51 @@ cargo add reqwest --features json       # Mengambil atau mengirim data ke intern
 ```bash
 proyek-rust/
 ├── .cargo/
-│   └── config.toml         # Konfigurasi Cargo lokal (alias, target, flags)
+│   └── config.toml             # Konfigurasi Cargo lokal (alias, target, flags)
 │
 ├── .github/
 │   └── workflows/
-│       └── ci.yml          # Otomatisasi build, test, clippy, fmt (CI/CD)
+│       └── ci.yml              # Otomatisasi build, test, clippy, fmt (CI/CD)
 │
 ├── benches/
-│   └── performa.rs         # Benchmark performa (mis. dengan criterion)
+│   └── performa.rs             # Benchmark performa (mis. dengan criterion)
+│
+├── docs/                       # Dokumentasi arsitektur dan keputusan desain
 │
 ├── examples/
-│   └── demo_fitur.rs       # Contoh penggunaan (dijalankan via `cargo run --example demo_fitur`)
+│   └── demo_fitur.rs           # Contoh penggunaan (dijalankan via `cargo run --example demo_fitur`)
 │
 ├── src/
 │   ├── bin/
-│   │   └── alat_bantu.rs   # Binary tambahan (dijalankan via `cargo run --bin alat_bantu`)
+│   │   └── alat_bantu.rs       # Binary tambahan (dijalankan via `cargo run --bin alat_bantu`)
 │   │
+│   ├── config/                 # Konfigurasi
+│   ├── error/                  # Error aplikasi
+│   ├── logging/                # Inisialisasi logging
+│   ├── jobs/                   # Implementasi tugas automation
+│   ├── scheduler/              # Penjadwalan, nanti
+│   ├── integrations/           # Filesystem, HTTP, database, nanti
 │   ├── modul_contoh/
-│   │   └── mod_contoh.rs   # Sub-modul (gaya lama) atau file modul terpisah
+│   │   └── mod_contoh.rs       # Sub-modul (gaya lama) atau file modul terpisah
 │   │
-│   ├── lib.rs              # Root library crate (logika inti yang bisa di-import/di-test)
-│   └── main.rs             # Entry point binary utama (`fn main()`)
+│   ├── app.rs                  # Orkestrasi aplikasi
+│   ├── cli.rs                  # Definisi perintah CLI
+│   ├── lib.rs                  # Root library crate (logika inti yang bisa di-import/di-test)
+│   └── main.rs                 # Entry point binary utama (`fn main()`)
 │
-├── target/                 # Hasil kompilasi & cache build (dibuat otomatis oleh Cargo, masuk .gitignore)
+├── target/                     # Hasil kompilasi & cache build (dibuat otomatis oleh Cargo, masuk .gitignore)
 │   ├── debug/
 │   └── release/
 │
 ├── tests/
 │   ├── common/
-│   │   └── mod.rs          # Helper bersama untuk integration tests (bukan test crate terpisah)
-│   └── integrasi_api.rs    # Integration test (dijalankan via `cargo test`)
+│   │   └── mod.rs              # Helper bersama untuk integration tests (bukan test crate terpisah)
+│   └── integrasi_api.rs        # Integration test (dijalankan via `cargo test`)
 │
-├── .gitignore              # Mengabaikan `/target` dan file sementara
-├── build.rs                # Build script (dijalankan sebelum kompilasi crate utama)
-├── Cargo.lock              # Mengunci versi dependensi eksak (commit untuk binary/app)
-└── Cargo.toml              # Manifest proyek: metadata, dependensi, dan konfigurasi target
+├── .gitignore                  # Mengabaikan `/target` dan file sementara
+├── build.rs                    # Build script (dijalankan sebelum kompilasi crate utama)
+├── Cargo.lock                  # Mengunci versi dependensi eksak (commit untuk binary/app)
+└── Cargo.toml                  # Manifest proyek: metadata, dependensi, dan konfigurasi target
 ```
 
 
