@@ -1,40 +1,49 @@
-# Cheatsheet Rust Lengkap
+# Tipe Data
 
-Panduan ringkas namun detail untuk bahasa Rust, lengkap dengan contoh penerapan. Cocok untuk pemula hingga menengah.
+| Kategori              | Tipe                          | Keterangan                                                    |
+|-----------------------|-------------------------------|---------------------------------------------------------------|
+| Integer bertanda      | `i8 i16 i32 i64 i128 isize`   | default `i32` - bisa mengandung nilai negatif                 |
+| Integer tak bertanda  | `u8 u16 u32 u64 u128 usize`   | `usize` untuk indeks - tidak bisa mengandung nilai negatif    |
+| Float                 | `f32 f64`                     | default `f64`                                                 |
+| Boolean               | `bool`                        | `true` / `false`                                              |
+| Karakter              | `char`                        | Unicode, 4 byte, kutip tunggal                                |
+| String                | `String`, `&str`              | owned vs borrowed                                             |
+| Tuple                 | `(i32, f64, char)`            | ukuran tetap, tipe campur                                     |
+| Array                 | `[i32; 5]`                    | ukuran tetap, di stack                                        |
+| Slice                 | `&[i32]`                      | referensi ke sebagian urutan                                  |
+| Unit                  | `()`                          | nilai kosong                                                  |
 
-## 2. Dasar: Variabel & Konstanta
+> NOTE: pakai borrowed **(& atau &mut)** saat kode **hanya butuh mengakses/mengubah data sementara** tanpa mengambil alih hak miliknya—terlepas apakah itu String, float, int, atau tipe lain
+
+
+# Variabel & Konstanta
 
 ```rust
 fn main() {
-    let x = 5;               // immutable (default)
-    let mut y = 10;          // mutable
+    let x = 5;                          // immutable (nilainya tidak bisa berubah)
+    let mut y = 10;                     // mutable (nilainya bisa diubah)
     y += 1;
 
-    let z: i32 = 42;         // anotasi tipe eksplisit
-    const MAX_USER: u32 = 100;   // konstanta, tipe wajib, huruf kapital
-    static NAMA_APP: &str = "Demo"; // static global
+    // Eksplisit menyebutkan tipe data dengan (:)
+    // Masuk memori saat (runtime) dan terhapus otomatis saat keluar dari scope (misalnya akhir blok { ... } atau akhir fungsi)
+    let z: i32 = 42;
+    
+    // Stand by data - tipe datanya harus ditulis secara eksplisit
+    // sudah siap sejak kompilasi (kode ditulis), baru masuk ke memori saat dipakai di kode, dan disalin ke titik pemakaiannya
+    const MAX_USER: u32 = 100;
+    
+    // Static global - tipe datanya harus ditulis secara eksplisit
+    // Langsung masuk ke memori, baik dipakai atau tidak dipakai dalam sebuah kode
+    static NAMA_APP: &str = "Demo";
 
-    let x = x * 2;           // shadowing: variabel baru dengan nama sama
-    let x = x.to_string();   // shadowing boleh mengganti tipe
+    // SHADOWING - membuat variabel baru dengan nama sama tanpa mengganti variabel lama (boleh juga mengganti tipe data)
+    let x = x * 2;                      // shadowing: variabel baru dengan nama sama
+    let x = x.to_string();              // shadowing boleh mengganti tipe
 
     println!("{x} {y} {z} {MAX_USER} {NAMA_APP}");
 }
 ```
 
-## 3. Tipe Data
-
-| Kategori              | Tipe                          | Keterangan                        |
-|-----------------------|-------------------------------|-----------------------------------|
-| Integer bertanda      | `i8 i16 i32 i64 i128 isize`   | default `i32`                     |
-| Integer tak bertanda  | `u8 u16 u32 u64 u128 usize`   | `usize` untuk indeks              |
-| Float                 | `f32 f64`                     | default `f64`                     |
-| Boolean               | `bool`                        | `true` / `false`                  |
-| Karakter              | `char`                        | Unicode, 4 byte, kutip tunggal    |
-| String                | `String`, `&str`              | owned vs borrowed                 |
-| Tuple                 | `(i32, f64, char)`            | ukuran tetap, tipe campur         |
-| Array                 | `[i32; 5]`                    | ukuran tetap, di stack            |
-| Slice                 | `&[i32]`                      | referensi ke sebagian urutan      |
-| Unit                  | `()`                          | nilai kosong                      |
 
 ```rust
 let angka = 1_000_000;        // pemisah underscore
@@ -63,7 +72,7 @@ Operator aritmetika: `+ - * / %`, perbandingan: `== != < > <= >=`, logika: `&& |
 
 Operasi aman overflow: `checked_add`, `wrapping_add`, `saturating_add`, `overflowing_add`.
 
-## 4. String
+# String
 
 ```rust
 let s1: &str = "halo";                 // string literal (borrowed)
@@ -96,7 +105,7 @@ println!("{nama} umur {umur}", nama = "Budi", umur = 20);
 eprintln!("ke stderr");
 ```
 
-## 5. Fungsi & Control Flow
+# Fungsi & Control Flow
 
 ```rust
 fn tambah(a: i32, b: i32) -> i32 {
@@ -140,7 +149,7 @@ fn main() {
 }
 ```
 
-## 6. Ownership, Borrowing & Lifetime
+# Ownership, Borrowing & Lifetime
 
 **Tiga aturan ownership:** (1) setiap nilai punya satu owner, (2) hanya satu owner pada satu waktu, (3) nilai dibuang (drop) saat owner keluar scope.
 
@@ -180,7 +189,7 @@ struct Kutipan<'a> { teks: &'a str }   // struct yang meminjam data
 let statis: &'static str = "hidup selama program";
 ```
 
-## 7. Struct
+# Struct
 
 ```rust
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -211,7 +220,7 @@ struct Titik(f64, f64);        // tuple struct
 struct Penanda;                // unit struct
 ```
 
-## 8. Enum & Pattern Matching
+# Enum & Pattern Matching
 
 ```rust
 enum Bentuk {
@@ -250,7 +259,7 @@ match nilai { v @ 10..=20 => println!("dalam rentang: {v}"), _ => {} }
 if matches!(Bentuk::Kosong, Bentuk::Kosong) { println!("kosong"); }
 ```
 
-## 9. Option & Result (Error Handling)
+# Option & Result (Error Handling)
 
 ```rust
 // Option<T>: Some(T) atau None
@@ -309,7 +318,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-## 10. Koleksi
+# Koleksi
 
 ```rust
 use std::collections::{HashMap, HashSet, BTreeMap, VecDeque};
@@ -342,7 +351,7 @@ let mut bt = BTreeMap::new(); bt.insert(2, "b"); bt.insert(1, "a");
 let mut dq = VecDeque::new(); dq.push_back(1); dq.push_front(0);
 ```
 
-## 11. Generics & Trait
+# Generics & Trait
 
 ```rust
 // Generic function dengan trait bound
@@ -412,7 +421,7 @@ impl Add for Titik {
 }
 ```
 
-## 12. Closure & Iterator
+# Closure & Iterator
 
 ```rust
 let tambah = |a, b| a + b;
@@ -471,7 +480,7 @@ impl Iterator for Hitung {
 
 Tiga bentuk iterasi: `iter()` (`&T`), `iter_mut()` (`&mut T`), `into_iter()` (`T`, mengambil ownership). Iterator bersifat *lazy*: baru berjalan saat ada konsumen seperti `collect`, `sum`, atau `for`.
 
-## 13. Smart Pointer
+# Smart Pointer
 
 | Tipe | Kegunaan |
 |---|---|
@@ -496,7 +505,7 @@ a.borrow_mut().push(3);
 println!("{:?} rc={}", bersama.borrow(), Rc::strong_count(&bersama));
 ```
 
-## 14. Concurrency
+# Concurrency
 
 ```rust
 use std::sync::{Arc, Mutex, mpsc};
@@ -551,7 +560,7 @@ async fn tugas(n: u64) -> u64 {
 }
 ```
 
-## 15. Modul, Crate & Visibilitas
+# Modul, Crate & Visibilitas
 
 ```rust
 // src/main.rs
@@ -577,7 +586,7 @@ fn main() {
 
 Path: `crate::` (akar), `self::` (modul ini), `super::` (modul induk). Default semua item **private**; gunakan `pub` untuk membuka.
 
-## 16. Testing & Dokumentasi
+# Testing & Dokumentasi
 
 ```rust
 /// Menjumlahkan dua angka.
@@ -614,7 +623,7 @@ cargo test -- --nocapture  # tampilkan println
 
 Makro assert: `assert!`, `assert_eq!`, `assert_ne!`, `debug_assert!`. Test integrasi diletakkan di folder `tests/`.
 
-## 17. Makro & Atribut yang Sering Dipakai
+# Makro & Atribut yang Sering Dipakai
 
 ```rust
 println!  print!  eprintln!  format!  write!  writeln!
@@ -635,7 +644,7 @@ macro_rules! maks {
 println!("{}", maks!(3, 9, 4));   // 9
 ```
 
-## 18. Unsafe & FFI (Singkat)
+# Unsafe & FFI (Singkat)
 
 ```rust
 let mut n = 5;
@@ -648,7 +657,7 @@ let v = unsafe { abs(-3) };
 
 Gunakan `unsafe` seminimal mungkin dan bungkus dengan API yang aman.
 
-## 19. Input/Output & File
+# Input/Output & File
 
 ```rust
 use std::io::{self, BufRead};
@@ -666,125 +675,11 @@ let args: Vec<String> = std::env::args().collect();   // argumen CLI
 let home = std::env::var("HOME").unwrap_or_default(); // env variable
 ```
 
-## 20. Contoh Penerapan Proyek: Penghitung Kata (CLI)
 
-Program yang membaca file teks, menghitung frekuensi kata, lalu menampilkan 5 kata teratas. Menggabungkan: error handling, `HashMap`, iterator, struct, dan testing.
 
-```rust
-use std::collections::HashMap;
-use std::{env, error::Error, fs};
 
-struct Config { path: String, top: usize }
 
-impl Config {
-    fn dari_args(args: &[String]) -> Result<Config, String> {
-        let path = args.get(1).ok_or("pemakaian: wc_rust <file> [top]")?.clone();
-        let top = match args.get(2) {
-            Some(s) => s.parse::<usize>().map_err(|e| format!("top tidak valid: {e}"))?,
-            None => 5,
-        };
-        Ok(Config { path, top })
-    }
-}
-
-fn hitung_kata(teks: &str) -> HashMap<String, usize> {
-    let mut peta = HashMap::new();
-    for kata in teks
-        .split(|c: char| !c.is_alphanumeric())
-        .filter(|k| !k.is_empty())
-        .map(|k| k.to_lowercase())
-    {
-        *peta.entry(kata).or_insert(0) += 1;
-    }
-    peta
-}
-
-fn jalankan(cfg: Config) -> Result<(), Box<dyn Error>> {
-    let teks = fs::read_to_string(&cfg.path)?;
-    let mut daftar: Vec<(String, usize)> = hitung_kata(&teks).into_iter().collect();
-    daftar.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
-    for (kata, n) in daftar.into_iter().take(cfg.top) {
-        println!("{kata:<15} {n}");
-    }
-    Ok(())
-}
-
-fn main() {
-    let args: Vec<String> = env::args().collect();
-    let cfg = Config::dari_args(&args).unwrap_or_else(|e| {
-        eprintln!("{e}");
-        std::process::exit(1);
-    });
-    if let Err(e) = jalankan(cfg) {
-        eprintln!("error: {e}");
-        std::process::exit(1);
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn hitung_benar() {
-        let h = hitung_kata("Halo halo, dunia!");
-        assert_eq!(h["halo"], 2);
-        assert_eq!(h["dunia"], 1);
-    }
-}
-```
-
-Jalankan: `cargo run -- catatan.txt 3`
-
-## 21. Contoh Penerapan: Model Domain dengan Trait & Enum (Kasir Sederhana)
-
-```rust
-use std::fmt;
-
-#[derive(Debug, Clone, PartialEq)]
-enum Metode { Tunai, Kartu { nomor: String }, EWallet(String) }
-
-#[derive(Debug)]
-enum ErrorBayar { SaldoKurang { butuh: u64, ada: u64 }, KartuTidakValid }
-
-impl fmt::Display for ErrorBayar {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::SaldoKurang { butuh, ada } => write!(f, "saldo kurang: butuh {butuh}, ada {ada}"),
-            Self::KartuTidakValid => write!(f, "kartu tidak valid"),
-        }
-    }
-}
-
-trait Pembayaran {
-    fn bayar(&mut self, jumlah: u64) -> Result<u64, ErrorBayar>;
-}
-
-struct Dompet { saldo: u64 }
-impl Pembayaran for Dompet {
-    fn bayar(&mut self, jumlah: u64) -> Result<u64, ErrorBayar> {
-        if self.saldo < jumlah {
-            return Err(ErrorBayar::SaldoKurang { butuh: jumlah, ada: self.saldo });
-        }
-        self.saldo -= jumlah;
-        Ok(self.saldo)            // sisa saldo
-    }
-}
-
-fn checkout(p: &mut dyn Pembayaran, total: u64) {
-    match p.bayar(total) {
-        Ok(sisa) => println!("berhasil, sisa {sisa}"),
-        Err(e) => println!("gagal: {e}"),
-    }
-}
-
-fn main() {
-    let mut d = Dompet { saldo: 50_000 };
-    checkout(&mut d, 30_000);   // berhasil, sisa 20000
-    checkout(&mut d, 30_000);   // gagal: saldo kurang
-}
-```
-
-## 22. Crate Populer
+# Crate Populer
 
 | Crate                 | Fungsi                                |
 |-----------------------|---------------------------------------|
@@ -801,7 +696,7 @@ fn main() {
 | `rayon`               | paralelisme data mudah                |
 | `tracing`, `log`      | logging                               |
 
-## 23. Tips & Kesalahan Umum
+# Tips & Kesalahan Umum
 
 - **Baca pesan error compiler** sampai habis: Rust biasanya memberi saran perbaikan.
 - Gunakan `&str` untuk parameter fungsi, bukan `&String`; gunakan `&[T]`, bukan `&Vec<T>`.
