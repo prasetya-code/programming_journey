@@ -77,10 +77,14 @@ proyek-rust/
 │   └── workflows/
 │       └── ci.yml              # Otomatisasi build, test, clippy, fmt (CI/CD)
 │
-├── benches/
-│   └── performa.rs             # Benchmark performa (mis. dengan criterion)
+├── assets/                     # Aset non-kode (ikon, font, gambar, shader, data statis)
+│   ├── icons/                  # Ikon aplikasi (.ico, .icns, .png, .svg)
+│   └── data/                   # Data statis/template (.json, .toml, .css, dll.)
 │
-├── docs/                       # Dokumentasi arsitektur dan keputusan desain
+├── benches/
+│   └── performa.rs             # Benchmark performa (mis. dengan criterion, via `cargo bench`)
+│
+├── docs/                       # Dokumentasi arsitektur dan keputusan desain (ADR)
 │
 ├── examples/
 │   └── demo_fitur.rs           # Contoh penggunaan (dijalankan via `cargo run --example demo_fitur`)
@@ -89,32 +93,45 @@ proyek-rust/
 │   ├── bin/
 │   │   └── alat_bantu.rs       # Binary tambahan (dijalankan via `cargo run --bin alat_bantu`)
 │   │
-│   ├── config/                 # Konfigurasi
-│   ├── error/                  # Error aplikasi
-│   ├── logging/                # Inisialisasi logging
-│   ├── jobs/                   # Implementasi tugas automation
-│   ├── scheduler/              # Penjadwalan, nanti
-│   ├── integrations/           # Filesystem, HTTP, database, nanti
-│   ├── modul_contoh/
-│   │   └── mod_contoh.rs       # Sub-modul (gaya lama) atau file modul terpisah
+│   ├── config/
+│   │   └── sample.rs           # Modul konfigurasi aplikasi
 │   │
-│   ├── app.rs                  # Orkestrasi aplikasi
-│   ├── cli.rs                  # Definisi perintah CLI
-│   ├── lib.rs                  # Root library crate (logika inti yang bisa di-import/di-test)
+│   ├── error/
+│   │   └── sample.rs           # Definisi error domain & aplikasi
+│   │
+│   ├── logging/
+│   │   └── sample.rs           # Inisialisasi logging / tracing
+│   │
+│   ├── jobs/
+│   │   └── sample.rs           # Implementasi tugas automation
+│   │
+│   ├── scheduler/
+│   │   └── sample.rs           # Penjadwalan tugas (scheduler)
+│   │
+│   ├── integrations/
+│   │   └── sample.rs           # Integrasi eksternal (filesystem, HTTP, database)
+│   │
+│   ├── modul_contoh/
+│   │   └── sample.rs           # Sub-modul contoh (atau ganti dengan `modul_contoh.rs` gaya Rust 2018+)
+│   │
+│   ├── app.rs                  # Orkestrasi utama aplikasi
+│   ├── cli.rs                  # Definisi perintah & argumen CLI
+│   ├── lib.rs                  # Root library crate (mengekspor modul inti agar bisa di-import & di-test)
 │   └── main.rs                 # Entry point binary utama (`fn main()`)
 │
-├── target/                     # Hasil kompilasi & cache build (dibuat otomatis oleh Cargo, masuk .gitignore)
+├── target/                     # Hasil kompilasi & cache build (otomatis oleh Cargo, masuk .gitignore)
 │   ├── debug/
 │   └── release/
 │
 ├── tests/
 │   ├── common/
-│   │   └── mod.rs              # Helper bersama untuk integration tests (bukan test crate terpisah)
+│   │   └── sample.rs           # Helper bersama untuk integration tests
+│   │
 │   └── integrasi_api.rs        # Integration test (dijalankan via `cargo test`)
 │
-├── .gitignore                  # Mengabaikan `/target` dan file sementara
+├── .gitignore                  # Mengabaikan `/target` dan berkas sementara
 ├── build.rs                    # Build script (dijalankan sebelum kompilasi crate utama)
-├── Cargo.lock                  # Mengunci versi dependensi eksak (commit untuk binary/app)
+├── Cargo.lock                  # Mengunci versi dependensi eksak (commit untuk binary/aplikasi)
 └── Cargo.toml                  # Manifest proyek: metadata, dependensi, dan konfigurasi target
 ```
 
