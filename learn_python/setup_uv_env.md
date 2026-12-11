@@ -45,8 +45,12 @@ uv cache dir
 
 ```bash
 # Buat folder proyek baru
-uv init <nama project> --python <versi python>                  # Membuat dir src/<nama project>
-uv init --no-package <nama project> --python <versi python>     # tanpa dir src, namun perlu buat manual 
+
+# Membuat dir src/<nama project> dan membuat header TOML [project.scripts] (untuk pembuatan package) & [build-system] (untuk pembuatan CLI)
+uv init <nama project> --python <versi python>
+
+# Tanpa dir src & tidak ada dir .git
+uv init --no-package --vcs none <nama project> --python <versi python> 
 
 
 # Sinkronisasi versi python jika ingin mengubah versi
